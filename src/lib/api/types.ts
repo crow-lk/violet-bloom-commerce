@@ -66,7 +66,6 @@ export interface ApiProduct {
   status?: string;
   quantity?: number | null;
   inquiry_only?: boolean;
-  display_order?: number | null;
   show_price_inquiry_mode?: boolean;
   is_flash_sale?: boolean;
   flash_sale_discount_percent?: number | null;
