@@ -14,7 +14,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LAUNCH_MODE } from "@/config/launch";
 const ITEMS_PER_PAGE = 12;
 
-const compareNewest = (a: { id: string; createdAt?: string }, b: { id: string; createdAt?: string }) => {
+const compareDisplayOrder = (a: { displayOrder?: number }, b: { displayOrder?: number }) =>
+  (a.displayOrder ?? Number.MAX_SAFE_INTEGER) - (b.displayOrder ?? Number.MAX_SAFE_INTEGER);
+
+const compareNewest = (a: { id: string; createdAt?: string; displayOrder?: number }, b: { id: string; createdAt?: string; displayOrder?: number }) => {
+  const orderDifference = compareDisplayOrder(a, b);
+  if (orderDifference) return orderDifference;
   const dateDifference = new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
   return dateDifference || String(b.id).localeCompare(String(a.id), undefined, { numeric: true });
 };
@@ -80,7 +85,7 @@ export default function ShopPage() {
       case "newest": result.sort(compareNewest); break;
       case "rating": result.sort((a, b) => (b.rating || 0) - (a.rating || 0)); break;
       case "discount": result.sort((a, b) => (b.discount || 0) - (a.discount || 0)); break;
-      default: result.sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
+      default: result.sort((a, b) => compareDisplayOrder(a, b) || (b.reviewCount || 0) - (a.reviewCount || 0));
     }
     return result;
   }, [products, search, category, brand, sort, priceRange, filterDeals, filterFlashSale, filterNewArrivals]);

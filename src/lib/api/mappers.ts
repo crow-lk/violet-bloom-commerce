@@ -83,6 +83,7 @@ export function mapProduct(
     defaultVariantId: variant ? String(variant.id) : undefined,
     variantSku: variant?.sku,
     inquiryOnly: product.inquiry_only || false,
+    displayOrder: product.display_order ?? undefined,
     showPriceInquiryMode: product.show_price_inquiry_mode || false,
     isFlashSale: product.is_flash_sale || false,
     flashSaleStartsAt: product.flash_sale_starts_at || undefined,

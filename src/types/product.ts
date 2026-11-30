@@ -22,6 +22,7 @@ export interface Product {
   isTrending?: boolean;
   isNewArrival?: boolean;
   createdAt?: string;
+  displayOrder?: number;
   updatedAt?: string;
   defaultVariantId?: string;
   variantSku?: string;
