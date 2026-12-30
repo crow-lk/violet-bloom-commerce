@@ -231,6 +231,7 @@ export default function Index() {
         </div>
       </section>}
 
+      {/* Savior Pack section temporarily hidden.
       {flashSaleProducts.length > 0 && (
         <section className="border-t border-destructive/15 bg-gradient-to-br from-destructive/10 via-background to-primary/10 py-12">
           <div className="container mx-auto px-4">
@@ -267,6 +268,7 @@ export default function Index() {
           </div>
         </section>
       )}
+      */}
 
       {LAUNCH_MODE && <LaunchBanner />}
 
